@@ -141,7 +141,7 @@ local emitter = Palette:CreateParticleEmitter("gfx/testimg.png", Vector(250, 250
 emitter.PersistAcrossRooms = true
 ```
 
-[!NOTE]
+> [!NOTE]
 > Persistent Particle Emitters retain their existing positions when transitioning between rooms. Although persistent emitters are preserved when exiting a run, rendering particle effects on the main menu is not currently supported.
 
 
