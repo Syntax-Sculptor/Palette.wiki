@@ -43,16 +43,8 @@ And done! You created your first Particle Emitter, which constantly emits partic
 By default, Particle Emitters are destroyed when leaving the run or changing rooms. However, this can be prevented by setting the `PersistAcrossRooms` field to true:
 
 ```lua
-local mod = RegisterMod("Palette Test", 1)
-local Palette = include("palette_scripts.palette")
-
-Palette:Init(mod)
-
-mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
-    local position = Game():GetRoom():GetCenterPos()
-    local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
-    emitter.PersistAcrossRooms = true
-end)
+local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
+emitter.PersistAcrossRooms = true
 ```
 
 You can store a reference to the Particle Emitter outside of a callback. However, as Particle Emitters can be destroyed at any point, you should call `ParticleEmitter:IsDestroyed` before interacting with it:
@@ -62,13 +54,16 @@ local mod = RegisterMod("Palette Test", 1)
 local Palette = include("palette_scripts.palette")
 
 Palette:Init(mod)
-local position = Game():GetRoom():GetCenterPos()
+
+local position = Vector(100, 100)
 local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
 
--- Some point later...
-if not emitter:IsDestroyed() then
-  -- Spawns ten particles if the emitter hasn't been destroyed.
-  -- Calling this function on a destroyed emitter would cause an error
-  emitter:Emit(10)
+-- A function you call later...
+local function emitSparks()
+   if not emitter:IsDestroyed() then
+     -- Spawns ten particles if the emitter hasn't been destroyed.
+     -- Calling this function on a destroyed emitter would cause an error
+     emitter:Emit(10)
+   end
 end
 ```
