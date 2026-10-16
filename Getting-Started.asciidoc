@@ -13,12 +13,12 @@ Palette:Init(TestMod)
 
 From there, Palette will register the callbacks needed to manage the particles.
 
-> [!WARNING]
+[!WARNING]
 > It's a good idea to put `palette.lua` inside of a folder with a unique name relating to your mod in order to prevent potential conflicts in the case two mods use different versions of Palette. For example, if your mod is named "More Penny Trinkets", you could name the folder "more-penny-trinkets-scripts". Renaming `palette.lua` to something unique works too.
 
 ## Creating a Particle Emitter
 
-> [!WARNING]
+[!WARNING]
 > Make sure that you have called `Palette:Init` before creating a Particle Emitter, otherwise you will get an error.
 
 A **Particle Emitter** is an object responsible for spawning and managing particles. To create one, you can call `Palette:CreateParticleEmitter`. The method takes in two arguments:
@@ -35,7 +35,7 @@ local emitter = Palette:CreateParticleEmitter("gfx/testParticle.png", Vector(100
 
 ```
 
-Palette allows the use of traditional Vectors or a new class known as `Vector3`, which supports the Z coordinate. We'll cover this in greater detail in [[Coordinate Systems and Vectors]].
+Palette allows the use of traditional Vectors and an object known as `Vector3`, which supports the Z coordinate. We'll cover this in greater detail in [[Coordinate Systems and Vectors]].
 
 Once created, the emitter will automatically begin spawning particles according to its emission settings. You should see something similar to the following, depending on the texture:
 
@@ -44,5 +44,17 @@ By default, emitters render their particles using the world space. However, you 
 ```lua
 local emitter = Palette:CreateParticleEmitter("gfx/testParticle.png", Vector(100, 100))
 emitter.IsWorldSpace = false
-
 ```
+
+## Configuring a Particle Emitter
+
+Palette supports countless properties for configuring the visual behavior of the particles. Here are some right off the bat:
+
+| Property | Expected Data Type | Description |
+| :--- | :--- | :--- |
+| `StartColor` | `KColor` | The initial color of the particles. |
+| `ParticleRate` | `number` | How many particles spawn per second. |
+| `Lifetime` | `integer` | How many update frames a particle lives before it's removed. Measured in update frames. |
+| `StartSpeed` | `number` | Initial movement speed. |
+| `StartDirection` | `Vector | Vector3` | The direction particles travel when spawned. |
+| `MaxParticles` | `integer` | How many particles from the emitter that can exist at a given time. |
