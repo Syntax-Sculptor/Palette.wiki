@@ -47,7 +47,7 @@ local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
 emitter.PersistAcrossRooms = true
 ```
 
-You can store a reference to the Particle Emitter outside of a callback. However, as Particle Emitters can be destroyed at any point, you should call `ParticleEmitter:IsDestroyed` before interacting with it:
+Just like most entities, you can store a reference to the Particle Emitter outside of a callback. However, as Particle Emitters can be destroyed at any point, you should call `ParticleEmitter:IsDestroyed` before interacting with it:
 
 ```lua
 local mod = RegisterMod("Palette Test", 1)
