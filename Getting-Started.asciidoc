@@ -56,5 +56,5 @@ Palette supports countless properties for configuring the visual behavior of the
 | `ParticleRate` | `number` | How many particles spawn per second. |
 | `Lifetime` | `integer` | How many update frames a particle lives before it's removed. Measured in update frames. |
 | `StartSpeed` | `number` | Initial movement speed. |
-| `StartDirection` | `Vector | Vector3` | The direction particles travel when spawned. |
+| `StartDirection` | `Vector \| Vector3` | The direction particles travel when spawned. |
 | `MaxParticles` | `integer` | How many particles from the emitter that can exist at a given time. |
