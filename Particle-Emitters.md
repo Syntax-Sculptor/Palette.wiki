@@ -82,7 +82,7 @@ end)
 
 Keep in mind that `Emit()` respects the emitter's `MaxParticles` property. If the emitter has already reached its particle limit, no additional particles will be spawned.
 
-### Checking Whether a Particle Emitter is Emitting Anything
+### Checking Whether a Particle Emitter is Playing
 
 To check whether a Particle Emitter is continuously emitting particles or if any particles are active, you can use `ParticleEmitter:IsPlaying()`:
 
@@ -112,8 +112,8 @@ emitter:Emit(100)
 emitter:Clear()
 ```
 
-[!NOTE]
-`Clear()` does not stop continuous emission, it only deletes the particles the emitter had spawned. If you want to prevent new particles from spawning, call `Stop()` as well.
+> [!NOTE]
+> `Clear()` does not stop continuous emission, it only deletes the particles the emitter had spawned. If you want to prevent new particles from spawning, call `Stop()` as well.
 
 ### Deleting a Particle Emitter
 
@@ -140,4 +140,8 @@ By default, Particle Emitters are automatically destroyed when entering a new ro
 local emitter = Palette:CreateParticleEmitter("gfx/testimg.png", Vector(250, 250))
 emitter.PersistAcrossRooms = true
 ```
+
+[!NOTE]
+> Persistent Particle Emitters retain their existing positions when transitioning between rooms. Although persistent emitters are preserved when exiting a run, rendering particle effects on the main menu is not currently supported.
+
 
