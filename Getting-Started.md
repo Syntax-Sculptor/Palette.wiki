@@ -2,11 +2,11 @@
 
 If you haven't already, make sure you have the latest version of [Palette](https://github.com/Syntax-Sculptor/Palette/releases/latest/download/palette.lua) downloaded and saved somewhere inside your mod's folder.
 
-Once you have Palette downloaded, you can initialize its systems by loading the script using `require` and calling its `Init` method:
+Once you have Palette downloaded, you can initialize its systems by loading the script using `include` and calling its `Init` method:
 
 ```lua
 local TestMod = RegisterMod("Palette Test Mod", 1)
-local Palette = require("test-mod-scripts.palette") -- Change the directory based on where you saved Palette.
+local Palette = include("test-mod-scripts.palette") -- Change the directory based on where you saved Palette.
 
 Palette:Init(TestMod)
 ```
@@ -16,57 +16,59 @@ From there, Palette will register the callbacks needed to manage the particles.
 > [!WARNING]
 > It's a good idea to put `palette.lua` inside of a folder with a unique name relating to your mod in order to prevent potential conflicts in the case two mods use different versions of Palette. For example, if your mod is named "More Penny Trinkets", you could name the folder "more-penny-trinkets-scripts". Renaming `palette.lua` to something unique works too.
 
-## Creating a Particle Emitter
+## Creating Your First Particle Emitter
 
-> [!WARNING]
-> Make sure that you have called `Palette:Init` before creating a Particle Emitter, otherwise you will get an error.
+Once you initialized Palette, creating your first particle emitter is straightforward. It can be done using the `Palette:CreateParticleEmitter` function, which takes in two arguments:
+- `texturePath` (string): The path to the particle's image relative to the mod's "resources" folder. The image must be a 32-bit PNG.
+- `position` (Vector | Vector3, optional): The position of the Particle Emitter, in world coordinates.
 
-A **Particle Emitter** is an object responsible for spawning and managing particles. To create one, you can call `Palette:CreateParticleEmitter`. The method takes in two arguments:
-
-* `texturePath` (string): The path to the image used for each particle, relative to the mod's `resources` folder. For example: "gfx/testParticles.png". The image must have a bit-depth of 32 bits.
-* `position` (Vector or Vector3, optional): The position where particles will spawn. By default, Palette uses world-space coordinates. If omitted, the position defaults to (0, 0, 0).
-
-For example:
+Below is an example that creates a Particle Emitter in the center of the room whenever you enter one:
 
 ```lua
--- Adjust the texture path based on where the image is saved.
+local mod = RegisterMod("Palette Test", 1)
+local Palette = include("palette_scripts.palette")
 
-local emitter = Palette:CreateParticleEmitter("gfx/testParticle.png", Vector(100, 100))
+Palette:Init(mod)
 
+mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
+    local position = Game():GetRoom():GetCenterPos()
+
+    -- You may need to change the path based on what you named the image and where it's at!
+    local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
+end)
 ```
 
-Palette allows the use of traditional Vectors and an object known as `Vector3`, which supports the Z coordinate. We'll cover this in greater detail in [[Coordinate Systems and Vectors]].
+And done! You created your first Particle Emitter, which constantly emits particles into the air. It's quite boring looking most likely, but don't worry, we'll cover how to mess with Particle Emitters shortly.
 
-Once created, the emitter will automatically begin spawning particles according to its emission settings. You should see something similar to the following, depending on the texture:
-
-By default, emitters render their particles using the world space. However, you can render them using screen-space coordinates by setting `emitter.IsWorldSpace` to false:
+By default, Particle Emitters are destroyed when leaving the run or changing rooms. However, this can be prevented by setting the `PersistAcrossRooms` field to true:
 
 ```lua
-local emitter = Palette:CreateParticleEmitter("gfx/testParticle.png", Vector(100, 100))
-emitter.IsWorldSpace = false
+local mod = RegisterMod("Palette Test", 1)
+local Palette = include("palette_scripts.palette")
+
+Palette:Init(mod)
+
+mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
+    local position = Game():GetRoom():GetCenterPos()
+    local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
+    emitter.PersistAcrossRooms = true
+end)
 ```
 
-## Configuring a Particle Emitter
-
-Palette supports countless properties for configuring the visual behavior of the particles. Here are some right off the bat:
-
-| Property | Expected Data Type | Description |
-| :--- | :--- | :--- |
-| `StartColor` | `KColor` | The initial color of the particles. |
-| `ParticleRate` | `number` | How many particles spawn per second. |
-| `Lifetime` | `integer` | How many update frames a particle lives before it's removed. |
-| `StartSpeed` | `number` | Initial movement speed, measured in units per frame. |
-| `StartDirection` | `Vector` or `Vector3` | The direction particles travel when spawned. |
-| `MaxParticles` | `integer` | Maximum number of particles that can exist simultaneously. |
-
-For example, the following snippet creates a Particle Emitter that diagonally emits green particles towards the bottom right:
+You can store a reference to the Particle Emitter outside of a callback. However, as Particle Emitters can be destroyed at any point, you should call `ParticleEmitter:IsDestroyed` before interacting with it:
 
 ```lua
-local emitter = Palette:CreateParticleEmitter("gfx/testimg.png", Vector(250, 250))
-emitter.ParticleRate = 10
-emitter.StartSpeed = 5
-emitter.StartDirection = Vector(2, 2)
-emitter.StartColor = KColor(0, 1, 0, 1)
-```
+local mod = RegisterMod("Palette Test", 1)
+local Palette = include("palette_scripts.palette")
 
-![](https://github.com/user-attachments/assets/ac9d6999-3937-406f-b82f-fc1c330eea2b)
+Palette:Init(mod)
+local position = Game():GetRoom():GetCenterPos()
+local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
+
+-- Some point later...
+if not emitter:IsDestroyed() then
+  -- Spawns ten particles if the emitter hasn't been destroyed.
+  -- Calling this function on a destroyed emitter would cause an error
+  emitter:Emit(10)
+end
+```
