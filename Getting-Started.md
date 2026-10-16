@@ -24,7 +24,7 @@ From there, Palette will register the callbacks needed to manage the particles.
 A **Particle Emitter** is an object responsible for spawning and managing particles. To create one, you can call `Palette:CreateParticleEmitter`. The method takes in two arguments:
 
 * `texturePath` (string): The path to the image used for each particle, relative to the mod's `resources` folder. For example: "gfx/testParticles.png". The image must have a bit-depth of 32 bits.
-* `position (Vector or Vector3, optional)`: The position where particles will spawn. By default, Palette uses world-space coordinates. If omitted, the position defaults to (0, 0, 0).
+* `position` (Vector or Vector3, optional): The position where particles will spawn. By default, Palette uses world-space coordinates. If omitted, the position defaults to (0, 0, 0).
 
 For example:
 
