@@ -59,7 +59,7 @@ Palette supports countless properties for configuring the visual behavior of the
 | `StartDirection` | `Vector` or `Vector3` | The direction particles travel when spawned. |
 | `MaxParticles` | `integer` | Maximum number of particles that can exist simultaneously. |
 
-For example, the following snippet creates a Particle Emitter that diagonally emits green particles towards the bottom right.
+For example, the following snippet creates a Particle Emitter that diagonally emits green particles towards the bottom right:
 
 ```lua
 local emitter = Palette:CreateParticleEmitter("gfx/testimg.png", Vector(250, 250))
