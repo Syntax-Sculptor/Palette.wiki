@@ -53,21 +53,19 @@ emitter.PersistAcrossRooms = true
 Just like most entities, you can store a reference to the Particle Emitter outside of a callback. However, as Particle Emitters can be destroyed at any point, you should call `ParticleEmitter:IsDestroyed` before interacting with it:
 
 ```lua
-local mod = RegisterMod("Palette Test", 1)
-local Palette = include("palette_scripts.palette")
+local emitter
 
-Palette:Init(mod)
-
-local position = Vector(100, 100)
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
+mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
+    emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", Vector(100, 100))
+end)
 
 -- A function you call later...
-local function emitSparks()
-   if not emitter:IsDestroyed() then
-     -- Spawns ten particles if the emitter hasn't been destroyed.
-     -- Calling this function on a destroyed emitter would cause an error
-     emitter:Emit(10)
-   end
+local function emitParticles()
+  -- Spawns ten particles if the emitter hasn't been destroyed.
+  -- Calling this function on a destroyed emitter would cause an error
+  if emitter and not emitter:IsDestroyed() then
+    emitter:Emit(10)
+  end
 end
 ```
 
@@ -136,118 +134,3 @@ end)
 ```
 
 Each particle receives its own randomized starting properties when spawned. These values remain fixed throughout its lifetime unless modified by other systems, which will be explained in later sections.
-
-## Playing and Stopping Particle Emitters
-
-By default, Particle Emitters continuously emit particles while active, with the `ParticleRate` field determining how many particles are spawned each second.
-
-Palette allows you to easily toggle continuous emission using the `ParticleEmitter:Play()` and `ParticleEmitter:Stop()` methods. Below is an example where the emitter stops continuously emitting particles after 5 seconds without destroying it. Keep in mind that calling `Stop` does **not** delete every particle on the screen.
-
-```lua
-local mod = RegisterMod("Palette Test", 1)
-local Palette = include("palette_scripts.palette")
-
--- Equivalent to 5 seconds
--- Once this reaches 0, the Particle Emitter stops emitting particles.
-local countdown = 30 * 5
-local emitter
-
-Palette:Init(mod)
-
-mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
-    -- Reset the countdown when entering a new room and creating a new Particle Emitter.
-    countdown = 30 * 5
-
-    local position = Game():GetRoom():GetCenterPos()
-
-    emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
-    emitter.StartSpeed = { Min = 6, Max = 12 }
-    emitter.DirectionSpread = 25
-    emitter.StartColor = { Min = KColor(0, 0.4, 0, 1), Max = KColor(0, 1, 0, 1) }
-    emitter.StartSize = { Min = Vector(0.8, 0.8), Max = Vector(1, 1) }
-end)
-
-mod:AddCallback(ModCallbacks.MC_POST_UPDATE, function()
-    countdown = countdown - 1
-
-    -- Make sure an emitter was created and is not destroyed.
-    if countdown == 0 and emitter and not emitter:IsDestroyed() then
-        emitter:Stop()
-    end
-end)
-```
-
-To re-enable continuous particle emission, call `ParticleEmitter:Play()`.
-
-You can use the `PartticleEmitter:IsEmitting()` method to check whether or not a Particle Emitter is continuously emitting particles.
-
-```lua
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
-print(emitter:IsEmitting()) -- True
-emitter:Stop()
-print(emitter:IsEmitting()) -- False
-emitter:Play()
-print(emitter:IsEmitting()) -- True
-```
-
-## Manually Emitting Particles
-
-Sometimes, you might want to manually emit particles. For example, you might want a particle effect that plays when the player takes damage. With Palette, you can call `ParticleEmitter:Emit(count)` to emit a set amount of particles. This works even if continuous emission is disabled:
-
-You can use `emitter:IsPlaying` to determine whether either one particl
-
-```lua
-local mod = RegisterMod("Palette Test", 1)
-local Palette = include("palette_scripts.palette")
-local emitter
-
-Palette:Init(mod)
-
-mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
-    local position = Game():GetRoom():GetCenterPos()
-
-    emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
-    emitter.StartSpeed = { Min = 6, Max = 12 }
-    emitter.DirectionSpread = 25
-    emitter.StartColor = { Min = KColor(0, 0.4, 0, 1), Max = KColor(0, 1, 0, 1) }
-    emitter.StartSize = { Min = Vector(0.8, 0.8), Max = Vector(1, 1) }
-    -- Prevents continuous emission. `ParticleEmitter:Emit` will still work.
-    emitter:Stop()
-end)
-
-mod:AddCallback(ModCallbacks.MC_POST_ENTITY_TAKE_DMG, function(_, player)
-    -- Temporarily move the Particle Emitter to the player who got hurt.
-    -- Make sure the emitter exists and was not destroyed to prevent errors.
-    if emitter and not emitter:IsDestroyed() then
-        emitter.Position = player.Position
-        emitter:Emit(10)
-    end
-end, EntityType.ENTITY_PLAYER)
-```
-
-> [!WARNING]
-> If you have a reference to the Particle Emitter outside of a function body or if it's possible for it to be destroyed in the same function it was defined in, always check if the emitter was destroyed before calling `Emit`.
-> The `Emit` method will error if the Particle Emitter was destroyed.
-
-On top of manually emitting particles, you can also delete every particle that the Particle Emitter had emitted using `ParticleEmitter:Clear()`. This does not destroy the Particle Emitter.
-
-```lua
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
-emitter:Emit(100) -- Emit 100 particles
-emitter:Clear() -- ... And immediately destroy every single particle that belongs to the Particle Emitter.
-```
-
-To check whether the Particle Emitter is either continuously emitting particles or if at least one particle is still alive, you can use `ParticleEmitter:IsPlaying()`:
-
-```lua
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
-print(emitter:IsPlaying()) -- True
-
-emitter:Stop()
-emitter:Clear()
-
-print(emitter:IsPlaying()) -- False
-
-emitter:Emit(5)
-print(emitter:IsPlaying()) -- True, assuming the five particles are alive.
-```
