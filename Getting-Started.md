@@ -13,12 +13,12 @@ Palette:Init(TestMod)
 
 From there, Palette will register the callbacks needed to manage the particles.
 
-[!WARNING]
+> [!WARNING]
 > It's a good idea to put `palette.lua` inside of a folder with a unique name relating to your mod in order to prevent potential conflicts in the case two mods use different versions of Palette. For example, if your mod is named "More Penny Trinkets", you could name the folder "more-penny-trinkets-scripts". Renaming `palette.lua` to something unique works too.
 
 ## Creating a Particle Emitter
 
-[!WARNING]
+> [!WARNING]
 > Make sure that you have called `Palette:Init` before creating a Particle Emitter, otherwise you will get an error.
 
 A **Particle Emitter** is an object responsible for spawning and managing particles. To create one, you can call `Palette:CreateParticleEmitter`. The method takes in two arguments:
@@ -54,7 +54,19 @@ Palette supports countless properties for configuring the visual behavior of the
 | :--- | :--- | :--- |
 | `StartColor` | `KColor` | The initial color of the particles. |
 | `ParticleRate` | `number` | How many particles spawn per second. |
-| `Lifetime` | `integer` | How many update frames a particle lives before it's removed. Measured in update frames. |
-| `StartSpeed` | `number` | Initial movement speed. |
-| `StartDirection` | `Vector \| Vector3` | The direction particles travel when spawned. |
-| `MaxParticles` | `integer` | How many particles from the emitter that can exist at a given time. |
+| `Lifetime` | `integer` | How many update frames a particle lives before it's removed. |
+| `StartSpeed` | `number` | Initial movement speed, measured in units per frame. |
+| `StartDirection` | `Vector` or `Vector3` | The direction particles travel when spawned. |
+| `MaxParticles` | `integer` | Maximum number of particles that can exist simultaneously. |
+
+For example, the following snippet creates a Particle Emitter that diagonally emits green particles towards the bottom right.
+
+```lua
+local emitter = Palette:CreateParticleEmitter("gfx/testimg.png", Vector(250, 250))
+emitter.ParticleRate = 10
+emitter.StartSpeed = 5
+emitter.StartDirection = Vector(2, 2)
+emitter.StartColor = KColor(0, 1, 0, 1)
+```
+
+![](https://github.com/user-attachments/assets/ac9d6999-3937-406f-b82f-fc1c330eea2b)
