@@ -30,6 +30,26 @@ If the Particle Emitter is destroyed, an error will be thrown instead.
 
 **Returns:** nil
 
+### ParticleEmitter:FollowEntity(entity)
+
+Causes the Particle Emitter to have its position set to the provided `entity`'s position every frame as long as the entity is alive.
+
+Passing `nil` to the function will instead cause the Particle Emitter to stop following an entity.
+
+**Parameters**
+
+| Parameter | Type | Description |
+|---|---|---|
+| `entity` | Entity \| nil | The entity to follow. |
+
+**Returns:** nil
+
+### ParticleEmitter:GetFollowingEntity()
+
+Returns the entity the Particle Emitter is following. Returns nil if it's following no entity.
+
+**Returns:** Entity | nil
+
 ### ParticleEmitter:IsDestroyed()
 
 Returns whether the Particle Emitter was destroyed.
@@ -39,6 +59,12 @@ Returns whether the Particle Emitter was destroyed.
 ### ParticleEmitter:IsEmitting()
 
 Returns whether the Particle Emitter is continuously emitting particles.
+
+**Returns:** boolean
+
+### ParticleEmitter:IsFollowingEntity()
+
+Returns whether the Particle Emitter is following an entity.
 
 **Returns:** boolean
 
@@ -68,7 +94,6 @@ Forces a Particle Emitter and its particles to update its logic one frame. Only 
 
 ## Properties
 
-
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `ColorOverLifetime` | [ColorOverLifetime](Color-Over-Lifetime) | - | A reference to the Particle Emitter's `ColorOverLifetime` module, which handles how particle colors change over its lifespan. |
@@ -80,6 +105,8 @@ Forces a Particle Emitter and its particles to update its logic one frame. Only 
 | `ParticleRate` | number | 5 | How many particles are spawned throughout one second (30 game update frames) while the Particle Emitter is continuously emitting particles. |
 | `PersistAcrossRooms` | boolean | false | Determines whether Particle Emitters are automatically destroyed when changing rooms or exiting a run. |
 | `Position` | Vector \| [Vector3](Vector3) | (0, 0, 0) | The position of the Particle Emitter. |
+| `RotationOverLifetime` | [PaletteOverLifetime](PaletteOverLifetime-API)\<number> | - | Controls particle rotation throughout its lifetime. |
+| `SizeOverLifetime` | [PaletteOverLifetime](PaletteOverLifetime-API)\<Vector> | - | Controls particle size throughout its lifetime using multipliers. |
 | `StartColor` | KColor \| {Min: KColor, Max: KColor} | KColor.White | The initial color of the spawned particle. |
 | `StartDirection` | Vector \| [Vector3](Vector3) | (0, -1, 0) | The direction particles are spawned from relative to the Particle Emitter. |
 | `StartSize` | Vector \| {Min: Vector, Max: Vector} | (1, 1) | The initial size of particles when spawned. Acts as a scale multiplier to the particle's image file. |
