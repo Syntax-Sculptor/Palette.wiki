@@ -2,7 +2,7 @@
 
 A gradient that determines how a particle's color and transparency change throughout its lifetime.
 
-Gradients can be accessed through the [ColorOverLifetime](Color-Over-Lifetime) module using its `Gradient`, `GradientMin`, and `GradientMax` fields.
+Gradients can be accessed through the [ColorOverLifetime](ColorOverLifetime-API) module using its `Gradient`, `GradientMin`, and `GradientMax` fields.
 
 ## Properties
 
