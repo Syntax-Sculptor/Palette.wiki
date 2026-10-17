@@ -11,6 +11,6 @@
 - [[Palette API]]
 - [[PaletteGradient API]]
 - [[Particle Emitter API]]
-- [[Vector3 API]]
+- [[Vector3]]
 - [[ColorOverLifetime API]]
 - [[VelocityOverLifetime API]]
