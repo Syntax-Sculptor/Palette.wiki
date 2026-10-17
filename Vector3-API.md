@@ -43,51 +43,15 @@ Creates and returns a copy of the vector.
 
 **Returns:** Vector3
 
-### Vector3:Length()
+### Vector3:Cross(other)
 
-Returns the magnitude of the vector.
-
-**Returns:** number
-
-### Vector3:LengthSquared()
-
-Returns the squared magnitude of the vector.
-
-**Returns:** number
-
-### Vector3:Normalize()
-
-Normalizes the vector to have a magnitude of 1, modifying the original vector in place. If you do not wish to modify the vector in place, use `Vector3:Normalized()` instead.
-
-**Returns:** Vector3
-
-### Vector3:Normalized()
-
-Returns a copy of the vector that is normalized to have a magnitude of 1.
-
-**Returns:** Vector3
-
-### Vector3:Resize(length)
-
-Changes the magnitude of the vector to the specified length while preserving its direction, modifying the original vector in place. If you do not wish to modify the vector in place, use `Vector3:Resized(length)` instead.
+Returns the cross product of two vectors.
 
 **Parameters**
 
 | Parameter | Type | Description |
 |---|---|---|
-| `length` | number | The new magnitude of the vector. |
-
-**Returns:** Vector3
-
-### Vector3:Resized(length)
-
-Creates a copy of the vector with its magnitude changed to the specified length while preserving its direction.
-
-**Parameters**
-
-| Parameter | Type | Description |
-|---|---|---|
-| `length` | number | The magnitude of the returned vector. |
+| `other` | Vector3 | The other vector. |
 
 **Returns:** Vector3
 
@@ -127,17 +91,17 @@ Returns the dot product of two vectors.
 
 **Returns:** number
 
-### Vector3:Cross(other)
+### Vector3:Length()
 
-Returns the cross product of two vectors.
+Returns the magnitude of the vector.
 
-**Parameters**
+**Returns:** number
 
-| Parameter | Type | Description |
-|---|---|---|
-| `other` | Vector3 | The other vector. |
+### Vector3:LengthSquared()
 
-**Returns:** Vector3
+Returns the squared magnitude of the vector.
+
+**Returns:** number
 
 ### Vector3:Lerp(other, t)
 
@@ -151,6 +115,43 @@ Linearly interpolates between the vector and another `Vector3`.
 | `t` | number | The interpolation factor. |
 
 **Returns:** Vector3
+
+### Vector3:Normalize()
+
+Normalizes the vector to have a magnitude of 1, modifying the original vector in place. If you do not wish to modify the vector in place, use `Vector3:Normalized()` instead.
+
+**Returns:** Vector3
+
+### Vector3:Normalized()
+
+Returns a copy of the vector that is normalized to have a magnitude of 1.
+
+**Returns:** Vector3
+
+### Vector3:Resize(length)
+
+Changes the magnitude of the vector to the specified length while preserving its direction, modifying the original vector in place. If you do not wish to modify the vector in place, use `Vector3:Resized(length)` instead.
+
+**Parameters**
+
+| Parameter | Type | Description |
+|---|---|---|
+| `length` | number | The new magnitude of the vector. |
+
+**Returns:** Vector3
+
+### Vector3:Resized(length)
+
+Creates a copy of the vector with its magnitude changed to the specified length while preserving its direction.
+
+**Parameters**
+
+| Parameter | Type | Description |
+|---|---|---|
+| `length` | number | The magnitude of the returned vector. |
+
+**Returns:** Vector3
+
 
 ### Vector3:RotateX(angle)
 
@@ -230,7 +231,7 @@ Converts the `Vector3` object into a `Vector`, discarding the Z component.
 
 **Returns:** Vector
 
-### Operators
+## Operators
 
 `Vector3` supports several arithmetic operators.
 
