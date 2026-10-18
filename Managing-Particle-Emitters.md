@@ -21,7 +21,7 @@ mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
 
     local position = Game():GetRoom():GetCenterPos()
 
-    emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
+    emitter = Palette:CreateParticleEmitter("gfx/particle.png", position)
     emitter.StartSpeed = { Min = 6, Max = 12 }
     emitter.DirectionSpread = 25
     emitter.StartColor = { Min = KColor(0, 0.4, 0, 1), Max = KColor(0, 1, 0, 1) }
@@ -38,12 +38,14 @@ mod:AddCallback(ModCallbacks.MC_POST_UPDATE, function()
 end)
 ```
 
+https://github.com/user-attachments/assets/dddb67a8-3ae4-46c3-8b14-0364766006f8
+
 To re-enable continuous particle emission, call `ParticleEmitter:Play()`.
 
 You can use the `ParticleEmitter:IsEmitting()` method to check whether or not a Particle Emitter is continuously emitting particles.
 
 ```lua
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
+local emitter = Palette:CreateParticleEmitter("gfx/particle.png")
 print(emitter:IsEmitting()) -- True
 emitter:Stop()
 print(emitter:IsEmitting()) -- False
@@ -65,7 +67,7 @@ Palette:Init(mod)
 mod:AddCallback(ModCallbacks.MC_POST_NEW_ROOM, function()
     local position = Game():GetRoom():GetCenterPos()
 
-    emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
+    emitter = Palette:CreateParticleEmitter("gfx/particle.png", position)
     emitter.StartSpeed = { Min = 6, Max = 12 }
     emitter.DirectionSpread = 25
     emitter.StartColor = { Min = KColor(0, 0.4, 0, 1), Max = KColor(0, 1, 0, 1) }
@@ -84,13 +86,15 @@ mod:AddCallback(ModCallbacks.MC_POST_ENTITY_TAKE_DMG, function(_, player)
 end, EntityType.ENTITY_PLAYER)
 ```
 
+https://github.com/user-attachments/assets/d58a2c39-787d-49aa-be47-6e98dab41917
+
 > [!WARNING]
 > Calling `ParticleEmitter:Emit()` on a destroyed emitter will cause an error. If an emitter might have been destroyed, check `ParticleEmitter:IsDestroyed()` before calling `Emit()`.
 
 On top of manually emitting particles, you can also delete every particle that the Particle Emitter had emitted using `ParticleEmitter:Clear()`. This does not destroy the Particle Emitter nor does it stop emmission.
 
 ```lua
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
+local emitter = Palette:CreateParticleEmitter("gfx/particle.png")
 emitter:Emit(100) -- Emit 100 particles
 emitter:Clear() -- ... And immediately destroy every single particle that belongs to the Particle Emitter.
 ```
@@ -98,12 +102,13 @@ emitter:Clear() -- ... And immediately destroy every single particle that belong
 To check whether the Particle Emitter is either continuously emitting particles or if at least one particle is still alive, you can use `ParticleEmitter:IsPlaying()`:
 
 ```lua
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
+local emitter = Palette:CreateParticleEmitter("gfx/particle.png")
 print(emitter:IsPlaying()) -- True
 emitter:Stop()
 print(emitter:IsPlaying()) -- True if any particles were spawned from continuous emission, otherwise false.
 emitter:Clear()
 print(emitter:IsPlaying()) -- False
+emitter:Play(5)
 print(emitter:IsPlaying()) -- True, assuming the five particles are alive.
 ```
 
@@ -112,7 +117,7 @@ print(emitter:IsPlaying()) -- True, assuming the five particles are alive.
 By default, Particle Emitters are destroyed when changing rooms/exiting the run, assuming `PersistAcrossRooms` is set to false. However, you can explicitly destroy a Particle Emitter, which clears its particles, permanently disables the emitter, and unregisters it from Palette.
 
 ```lua
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png")
+local emitter = Palette:CreateParticleEmitter("gfx/particle.png")
 emitter:Destroy()
 print(emitter:IsDestroyed()) -- true
 ```
