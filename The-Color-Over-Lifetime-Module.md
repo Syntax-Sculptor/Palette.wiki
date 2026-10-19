@@ -1,90 +1,76 @@
 ## Introduction
 
-So far, we've demonstrated the ability to have our particles use a fixed color or a random color. However, we can go much further with how colors work by using the `ColorOverLifetime` module.
+So far, we've learned how to animate a particle's angular velocity using the `RotationOverLifetime` module and a particle's size using the `SizeOverLifetime` module. On this page, we're going to learn how to have particles change color over their lifetime. It's quite similar to our lifetime modules, though there are some differences.
 
-`ColorOverLifetime` allows particles to change colors throughout their lifetime. By default, that behavior is disabled and spawned particles simply have their color set to the emitter's `StartColor` field. Fortunately, enabling it is straightforward:
+## ColorOverLifetime
+
+Similarly to our previous modules, you can access and enable `ColorOverLifetime` like so:
 
 ```lua
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", position)
+local emitter = Palette:CreateParticleEmitter("gfx/particle.png")
 emitter.ColorOverLifetime.Enabled = true
 ```
 
-When you enable it, nothing will happen on its own. However, we can now have particle colors change over time by using **Color Gradients**.
+Unlike the modules we've learned so far, `ColorOverLifetime` needs to independently to animate two different things: Color and transparency. Because of this, `Keys`, `KeysMin`, and `KeysMax` **does not** exist for `ColorOverLifetime`. Instead, they're replaced by these fields:
 
-## Creating your First Gradient
+- `Gradient`
+- `GradientMin`
+- `GradientMax`
 
-Color Gradients is a table that defines how a particle's color and transparency changes throughout its lifetime. The gradient can be accessed by accessing `ParticleEmitter.ColorOverLifetime.Gradient`. By default, a Particle Emitter's gradient is:
+All three of these fields hold a `Gradient` object, which is simply stores two different tables of keyframes:
+
+- `ColorKeys`: A list of `KColor` keyframes that controls the particle's color over its lifetime. The `Alpha` field is ignored.
+- `AlphaKeys`: A list of number keyframes that controls the particle's transparency over its lifetime.
+
+In Lua, the structure of a Gradient object is like this:
 
 ```lua
+-- You should already know how keyframes work from the previous page. If not, reread it.
 {
-    Mode = "Blend",
-    ColorKeys = {
-        { Time = 0, Color = KColor.White },
-        { Time = 1, Color = KColor.White },
-    },
     AlphaKeys = {
-        { Time = 0, Alpha = 1},
-        { Time = 1, Alpha = 1 }
+        { Time = 0, Value = 1 },
+        { Time = 1, Value = 1 },
     },
+    ColorKeys = {
+        { Time = 0, Value = KColor(1, 1, 1, 1) },
+        { Time = 1, Value = KColor(1, 1, 1, 1) }
+    }
 }
 ```
 
-At a glance, the table looks extremely complex! However, what each field means is relatively straightforward.
-
-### Mode
-
-`Mode` determines the particle's color blending behavior. It can be set to either "Blend" or "Fixed". This will be explained more later.
-
-### ColorKeys
-
-`ColorKeys` is an array of **color keyframes** that determines how a particle's color changes throughout its lifetime. Each keyframe is a table containing two fields:
-
-- `Time` (number): Specifies when the keyframe occurs during the particle's lifetime, ranging from 0 (when the particle spawns) to 1 (when the particle expires).
-- `Color` (KColor): Specifies the color of the particle at that point in its lifetime.
-
-For example, let's say you want a particle to start red, turn yellow halfway through their lifetime, and finally turn blue. You could do this:
+With that explained, below is a snippet that causes particles to quickly fade in when appearing, before quickly fading out at the very end. On top of it, the color gradually shifts from red to orange throughout their lifetime.
 
 ```lua
-emitter.ColorOverLifetime.Gradient.ColorKeys = {
-    { Time = 0, Color = KColor(1, 0, 0, 1) },
-    { Time = 0.5, Color = KColor(1, 1, 0, 1) },
-    { Time = 1, Color = KColor(0, 0, 1, 1) }
+-- In MC_POST_NEW_ROOM
+local position = Game():GetRoom():GetCenterPos()
+
+local emitter = Palette:CreateParticleEmitter("gfx/testimg.png", position)
+emitter.ColorOverLifetime.Enabled = true
+emitter.DirectionSpread = 30
+
+emitter.ColorOverLifetime.Gradient = {
+    AlphaKeys = {
+        -- The particle starts invisible, before fully becoming visible 10% in its lifetime.
+        { Time = 0,    Value = 0 },
+        { Time = 0.1,  Value = 1 },
+
+        -- The particle remains fully visible until it reaches 90% of its lifetime.
+        { Time = 0.90, Value = 1 },
+
+        -- The partical spends the last 10% of its lifetime fading away.
+        { Time = 1,    Value = 0 }
+    },
+    ColorKeys = {
+        -- Particle starts red and gradually becomes orange throughout its lifetime.
+        { Time = 0, Value = KColor(1, 0, 0, 1) },
+        { Time = 1, Value = KColor(0.929, 0.439, 0.0784, 1) }
+    }
 }
 ```
 
-> [!WARNING] Order the Keyframes by Time
-> You need to order the keyframes by their `Time` values, from earliest to latest. Otherwise, the particles may not work as intended.
+https://github.com/user-attachments/assets/0f58476a-dbb1-4668-b08e-ee982b9012bf
 
-> [!WARNING] Alpha is Ignored
-> The Alpha component for the list of KColors is ignored. To change the particle's transparency over their lifetime, use `AlphaKeys`.
+> [!NOTE]
+> Similar to how `SizeOverLifetime` works, evaluated colors are multiplied by the Particle Emitter's `StartColor` field.
 
-To help better visualize `ColorKeys`, here is an illustration of what the above snippet corresponds to:
-
-![](assets/docs/GradientVisual.png)
-
-### AlphaKeys
-
-`AlphaKeys` works identically to `ColorKeys`. Instead of making the particle change color, it changes their transparency. For example, lets say you wanted the particle to remain fully opaque, but once the particle reached 80% of its lifetime, you want it to fade away. You could do this:
-
-```lua
-emitter.ColorOverLifetime.Gradient.AlphaKeys = {
-    { Time = 0, Alpha = 1 },
-    { Time = 0.8, Alpha = 1 },
-    { Time = 1, Alpha = 0 }
-}
-```
-
-The above snippet would correspond to this:
-
-![](assets/docs/AlphaGradientVisual.png)
-
-> [!NOTE] Color Over Lifetime Multiplies its Gradient by `StartColor`
-> Color Over Lifetime multiplies the gradient's color and transparency by the particle's `StartColor`. If you want the gradient's colors to appear exactly as specified, set the Particle Emitter's `StartColor` to `KColor.White`.
-
-## Gradient Modes
-
-To be written later
-
-## Randomized Gradients
-
-To be written later
+And that should be it! The behavior of `ColorOverLifetime.Mode` ("Blend" or "Fixed") and `ColorOverLifetime.CurveMode`.
