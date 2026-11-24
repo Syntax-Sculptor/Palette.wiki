@@ -1,9 +1,6 @@
 # Palette Docs
 
-> [!WARNING]
-> Palette is currently under active development. While it's in a usable state, bugs may be present, the API is subject to change in future updates.
-
-This is the official documentation for **Palette**, a 2.5D particle engine library for The Binding of Isaac: Repentance+, built using the [REPENTOGON](https://repentogon.com/) script extender. Its features are inspired by Unity's [Shuriken Particle System](https://docs.unity3d.com/2022.3/Documentation/Manual/ParticleSystemModules.html).
+This is the official documentation for **Palette**, a 2D particle engine library for The Binding of Isaac: Repentance+, built using the [REPENTOGON](https://repentogon.com/) script extender. Its features are inspired by Unity's [Shuriken Particle System](https://docs.unity3d.com/2022.3/Documentation/Manual/ParticleSystemModules.html).
 
 ## Prerequisites
 

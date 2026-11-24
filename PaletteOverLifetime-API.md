@@ -5,19 +5,23 @@ A generic class used by modules that modify particle properties throughout their
 This class is accessible through:
 
 - `ParticleEmitter.RotationOverLifetime`
-- `ParticleEmitter.SizeOverLifetime`
+- `ParticleEmitter.ScaleOverLifetime`
+- `ParticleEmitter.ForceOverLifetime` (see [ForceOverLifetime](ForceOverLifetime-API))
+- `ParticleEmitter.SpriteSheet.FrameOverTime`
+- `ParticleEmitter.ScaleBySpeed.Scale`
+- `ParticleEmitter.RotationBySpeed.Rotation`
 
 ## Properties
 
 | Property | Type | Default | Description |
 |---|---|---|---|
-| `CurveMode` | CurveMode | "Single" | Determines how the interpolation curves are handled. |
+| `CurveMode` | "Single" \| "TwoCurves" | "Single" | Determines how the interpolation curves are handled. |
 | `DefaultValue` | Varies | Depends on module | The fallback value used in the case there are no keyframes |
 | `Enabled` | boolean | false | Whether the module is enabled. |
 | `Keys` | [Keyframe](Keyframe-API)\<T>[] | Depends on module. | An array of keyframes used when `CurveMode` is set to "Single". The keyframes must be sorted by their `Time` values in ascending order. |
 | `KeysMin` | [Keyframe](Keyframe-API)\<T>[] | Depends on module. | An array of keyframes used when `CurveMode` is set to "TwoCurves". The resulting value is interpolated with the value from `KeysMax` using a random factor assigned when each particle spawns. The keyframes must be sorted by their `Time` values in ascending order. |
 | `KeysMax` | [Keyframe](Keyframe-API)\<T>[] | Depends on module. | An array of keyframes used when `CurveMode` is set to "TwoCurves". The resulting value is interpolated with the value from `KeysMin` using a random factor assigned when each particle spawns. The keyframes must be sorted by their `Time` values in ascending order. |
-| `Mode` | InterpolationMode | "Blend" | Determines how the particular particle's property interpolates between keyframes. |
+| `Mode` | "Blend" \| "Fixed" | "Blend" | Determines how the particular particle's property interpolates between keyframes. |
 
 ## Interpolation Mode
 
@@ -37,15 +41,15 @@ For exact interpolation behavior with keyframes, read the "Interpolation Mode" s
 
 ## Example: TwoCurves Demo
 
-Demonstrates how setting `CurveMode` to "TwoCurves" affects the particle's size using `ParticleEmitter.SizeOverLifetime`. Each particle receives a random interpolation factor when spawned, producing unique size behaviors for each particle between `KeysMin` and `KeysMax`:
+Demonstrates how setting `CurveMode` to "TwoCurves" affects the particle's size using `ParticleEmitter.ScaleOverLifetime`. Each particle receives a random interpolation factor when spawned, producing unique size behaviors for each particle between `KeysMin` and `KeysMax`:
 
 ```lua
 local room = Game():GetRoom()
 
-local emitter = Palette:CreateParticleEmitter("gfx/sparkles.png", room:GetCenterPos())
+local emitter = Palette:CreateParticleEmitter("gfx/particle.png", room:GetCenterPos())
 emitter.DirectionSpread = 10
 
-local size = emitter.SizeOverLifetime
+local size = emitter.ScaleOverLifetime
 size.Enabled = true
 size.Mode = "Blend"
 size.CurveMode = "TwoCurves"
